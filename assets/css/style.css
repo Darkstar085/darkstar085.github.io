@@ -836,3 +836,23 @@ body.light-theme .tool-tile{
 @media(max-width:430px){
   .tool-tiles{grid-template-columns:1fr}
 }
+
+/* Interactive terminal, project filters & contact copy */
+.terminal-hint{color:#8c8ca0;font-size:12px;margin-top:8px}
+.terminal-hint code{color:#c4b5fd}
+.terminal-input-row{display:flex;align-items:center;gap:8px;margin-top:6px}
+.terminal-input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:inherit;font:inherit;padding:0}
+body.light-theme .terminal-hint{color:#5e5e72}
+body.light-theme .terminal-hint code{color:#6d28d9}
+
+.project-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.filter-pill{border:1px solid var(--line,rgba(255,255,255,.12));background:transparent;color:inherit;padding:6px 14px;border-radius:999px;font-size:12px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.filter-pill:hover,.filter-pill.active{background:#8b5cf622;border-color:#8b5cf6;color:#c4b5fd}
+body.light-theme .filter-pill{border-color:rgba(15,23,42,.15);color:#334155}
+body.light-theme .filter-pill:hover,body.light-theme .filter-pill.active{background:#8b5cf618;border-color:#7c3aed;color:#5b21b6}
+
+.contact-card{position:relative}
+.contact-copy-btn{position:absolute;top:12px;right:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#cbd5e1;font-size:11px;padding:3px 9px;border-radius:999px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.contact-copy-btn:hover,.contact-copy-btn.copied{border-color:#8b5cf6;background:#8b5cf624;color:#fff}
+body.light-theme .contact-copy-btn{border-color:rgba(15,23,42,.14);background:rgba(15,23,42,.04);color:#475569}
+body.light-theme .contact-copy-btn:hover,body.light-theme .contact-copy-btn.copied{border-color:#7c3aed;background:#8b5cf61a;color:#4c1d95}

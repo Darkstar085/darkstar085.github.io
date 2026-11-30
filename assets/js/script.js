@@ -49,17 +49,14 @@ const menu=document.querySelector(".menu"),nav=document.querySelector(".nav-link
   setActive(a.getAttribute("href").slice(1));
 }));
 
-/* Fetch the daily-generated GitHub project list */
-async function loadProjects(){
+/* Fetch the weekly-generated GitHub project list */
+let allProjects=[];
+function renderProjects(filter="All"){
   const grid=document.querySelector("#project-grid");
   if(!grid) return;
-  try{
-    const res=await fetch("data/featured-projects.json", {cache:"no-store"});
-    if(!res.ok) throw new Error("projects.json unavailable");
-    const projects=await res.json();
-    if(!Array.isArray(projects) || !projects.length) throw new Error("No projects");
-    grid.innerHTML=projects.slice(0,6).map((p,i)=>`
-      <a class="project reveal" data-repo href="${escapeHtml(p.html_url)}" target="_blank" rel="noreferrer">
+  const list=filter==="All" ? allProjects : allProjects.filter(p=>(p.language||"Other")===filter);
+  grid.innerHTML=list.slice(0,6).map((p,i)=>`
+      <a class="project reveal visible" data-repo href="${escapeHtml(p.html_url)}" target="_blank" rel="noopener noreferrer">
         <div class="project-icon ${projectTone(i)}"><i data-icon="${projectIcon(p.language)}" aria-hidden="true"></i></div>
         
         <p>${escapeHtml(p.category || "GITHUB PROJECT")}</p>
@@ -71,11 +68,32 @@ async function loadProjects(){
           <span>Updated ${escapeHtml(p.updated_label || "")}</span>
         </div>
       </a>`).join("");
-
-    grid.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
-    hydrateIcons(grid);
+  hydrateIcons(grid);
+}
+async function loadProjects(){
+  const grid=document.querySelector("#project-grid");
+  const filtersEl=document.querySelector("#project-filters");
+  if(!grid) return;
+  try{
+    const res=await fetch("data/featured-projects.json", {cache:"no-store"});
+    if(!res.ok) throw new Error("projects.json unavailable");
+    const projects=await res.json();
+    if(!Array.isArray(projects) || !projects.length) throw new Error("No projects");
+    allProjects=projects;
+    if(filtersEl){
+      const langs=["All",...new Set(projects.map(p=>p.language||"Other"))];
+      filtersEl.innerHTML=langs.map((lang,idx)=>`<button type="button" class="filter-pill${idx===0?" active":""}" data-filter="${escapeHtml(lang)}">${escapeHtml(lang)}</button>`).join("");
+      filtersEl.addEventListener("click",e=>{
+        const btn=e.target.closest(".filter-pill");
+        if(!btn) return;
+        filtersEl.querySelectorAll(".filter-pill").forEach(b=>b.classList.remove("active"));
+        btn.classList.add("active");
+        renderProjects(btn.getAttribute("data-filter")||"All");
+      });
+    }
+    renderProjects("All");
   }catch(err){
-    grid.innerHTML='<div class="project-loading">Projects are temporarily unavailable. The daily GitHub sync will refresh this section automatically.</div>';
+    grid.innerHTML='<div class="project-loading">Projects are temporarily unavailable. The weekly GitHub sync will refresh this section automatically.</div>';
     console.warn(err);
   }
 }
@@ -118,3 +136,90 @@ loadProjects();
 
 
 document.addEventListener("DOMContentLoaded",()=>hydrateIcons());
+
+/* Interactive hero terminal */
+(function(){
+  const form=document.querySelector("#terminal-form");
+  const input=document.querySelector("#terminal-input");
+  const body=document.querySelector("#terminal-body");
+  if(!form || !input || !body) return;
+  const history=[];
+  let histIdx=-1;
+  const commands={
+    help:()=>["Available: whoami, skills, projects, theme, clear"],
+    whoami:()=>["Sipun Ku Mahanta (Darkstar085) — Android / AOSP & Linux dev"],
+    skills:()=>["C/C++, Kotlin, Java, Python, Bash, Git, Gerrit, GitHub Actions"],
+    projects:()=>{
+      if(!allProjects.length) return ["No projects loaded yet."];
+      return allProjects.slice(0,4).map(p=>`${p.name} (${p.language||"Repo"}) ★${p.stargazers_count||0}`);
+    },
+    theme:()=>{
+      document.querySelector("#theme-toggle")?.click();
+      return [`Switched to ${document.body.classList.contains("light-theme")?"light":"dark"} theme.`];
+    }
+  };
+  body.addEventListener("click",()=>input.focus());
+  input.addEventListener("keydown",e=>{
+    if(e.key==="ArrowUp" && history.length){
+      e.preventDefault();
+      histIdx=Math.min(histIdx+1,history.length-1);
+      input.value=history[history.length-1-histIdx];
+    }else if(e.key==="ArrowDown"){
+      e.preventDefault();
+      histIdx=Math.max(histIdx-1,-1);
+      input.value=histIdx===-1?"":history[history.length-1-histIdx];
+    }
+  });
+  form.addEventListener("submit",e=>{
+    e.preventDefault();
+    const raw=input.value.trim();
+    if(!raw) return;
+    history.push(raw);
+    histIdx=-1;
+    const cmd=raw.toLowerCase();
+    if(cmd==="clear"){
+      [...body.children].forEach(el=>{if(el!==form) el.remove();});
+      input.value="";
+      return;
+    }
+    const cmdLine=document.createElement("p");
+    cmdLine.innerHTML=`<span class="prompt">$</span> ${escapeHtml(raw)}`;
+    body.insertBefore(cmdLine,form);
+    const outLines=commands[cmd]?commands[cmd]():[`Command not found: ${raw}. Try 'help'.`];
+    outLines.forEach(line=>{
+      const p=document.createElement("p");
+      p.className="indent";
+      p.textContent=line;
+      body.insertBefore(p,form);
+    });
+    input.value="";
+    body.scrollTop=body.scrollHeight;
+  });
+})();
+
+/* One-click handle copy on contact cards */
+(function(){
+  document.querySelectorAll(".contact-card").forEach(card=>{
+    const handle=card.querySelector("small")?.textContent?.trim();
+    if(!handle) return;
+    const btn=document.createElement("button");
+    btn.type="button";
+    btn.className="contact-copy-btn";
+    btn.textContent="Copy";
+    btn.setAttribute("aria-label",`Copy ${handle}`);
+    btn.addEventListener("click",async e=>{
+      e.preventDefault();
+      e.stopPropagation();
+      try{
+        await navigator.clipboard.writeText(handle);
+        btn.textContent="Copied!";
+        btn.classList.add("copied");
+        setTimeout(()=>{btn.textContent="Copy";btn.classList.remove("copied");},1500);
+      }catch{
+        btn.textContent="Failed";
+        setTimeout(()=>{btn.textContent="Copy";},1500);
+      }
+    });
+    card.appendChild(btn);
+  });
+})();

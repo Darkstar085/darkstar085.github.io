@@ -3,10 +3,16 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07070b"><meta name="description" content="Darkstar085 — Android, AOSP, Linux and open-source development.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Darkstar085 — Developer">
+<meta property="og:description" content="Android, AOSP, Linux and open-source development by Sipun Ku Mahanta (Darkstar085).">
+<meta property="og:url" content="https://darkstar085.github.io/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Darkstar085 — Developer">
+<meta name="twitter:description" content="Android, AOSP, Linux and open-source development by Sipun Ku Mahanta (Darkstar085).">
 <title>Darkstar085 — Developer</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="assets/favicon.ico" type="image/x-icon">
-<link rel="apple-touch-icon" href="assets/favicon.png">
 <link rel="stylesheet" href="assets/css/style.css"><script defer src="assets/js/script.js"></script>
 </head>
 <body>
@@ -35,11 +41,11 @@
 <p class="eyebrow">ANDROID · AOSP · LINUX · AUTOMATION</p>
 <h1>Build.<br><span>Break.</span><br>Rebuild.</h1>
 <p class="hero-text">I'm <strong>Sipun Ku Mahanta</strong>, known as <strong>Darkstar085</strong>. I build and maintain Android custom ROMs, device trees, Linux tooling and automation that make development faster and cleaner.</p>
-<div class="hero-actions"><a class="btn primary" href="https://github.com/Darkstar085" target="_blank">Explore GitHub</a><a class="btn ghost" href="#work">View selected work</a></div>
+<div class="hero-actions"><a class="btn primary" href="https://github.com/Darkstar085" target="_blank" rel="noopener noreferrer">Explore GitHub</a><a class="btn ghost" href="#work">View selected work</a></div>
 </div>
 <div class="hero-visual reveal"><div class="orb"></div><div class="terminal-card">
 <div class="terminal-top"><div class="traffic"><i></i><i></i><i></i></div><span>darkstar@dev:~</span><b>●</b></div>
-<div class="terminal-body"><p><span class="prompt">$</span> neofetch --developer</p><p class="indent"><span class="cyan">OS</span> Linux</p><p class="indent"><span class="cyan">Focus</span> Android / AOSP</p><p class="indent"><span class="cyan">Workflow</span> Git · Gerrit · CI</p><p class="indent"><span class="cyan">Tools</span> C++ · Python · Bash</p><p class="indent"><span class="cyan">Mode</span> Build / Debug / Repeat</p><br><p><span class="prompt">$</span> ./build-rom.sh <span class="purple">--clean</span></p><div class="progress"><span></span></div><p class="success">✓ Build environment ready</p><p class="success">✓ Device tree synced</p><p class="success">✓ Starting compilation...</p><p><span class="prompt">$</span> <span class="blink">█</span></p></div>
+<div class="terminal-body" id="terminal-body"><p><span class="prompt">$</span> neofetch --developer</p><p class="indent"><span class="cyan">OS</span> Linux</p><p class="indent"><span class="cyan">Focus</span> Android / AOSP</p><p class="indent"><span class="cyan">Workflow</span> Git · Gerrit · CI</p><p class="indent"><span class="cyan">Tools</span> C++ · Python · Bash</p><p class="indent"><span class="cyan">Mode</span> Build / Debug / Repeat</p><br><p><span class="prompt">$</span> ./build-rom.sh <span class="purple">--clean</span></p><div class="progress"><span></span></div><p class="success">✓ Build environment ready</p><p class="success">✓ Device tree synced</p><p class="success">✓ Starting compilation...</p><p class="terminal-hint">Type <code>help</code> for interactive commands</p><form class="terminal-input-row" id="terminal-form" autocomplete="off"><span class="prompt">$</span><input id="terminal-input" class="terminal-input" type="text" aria-label="Terminal command input" placeholder="help" spellcheck="false"></form></div>
 </div></div>
 </section>
 
@@ -57,7 +63,7 @@
 <a class="work-card android reveal" href="#stack"><span class="icon-badge android-badge"><i data-icon="smartphone" aria-hidden="true"></i></span><h3>Android</h3><p>Custom ROMs, Android internals, device trees and AOSP development.</p><div class="work-tags" aria-label="Android focus">
   <span>AOSP</span><span>Custom ROMs</span><span>Device Trees</span>
 </div></a>
-<a class="work-card opensource reveal" href="https://github.com/Darkstar085" target="_blank"><span class="icon-badge github-badge" aria-label="GitHub">
+<a class="work-card opensource reveal" href="https://github.com/Darkstar085" target="_blank" rel="noopener noreferrer"><span class="icon-badge github-badge" aria-label="GitHub">
       <i data-icon="github" aria-hidden="true"></i>
     </span><h3>Open Source</h3><p>Open-source projects, reusable code and community-driven development.</p><div class="work-tags" aria-label="Open source focus">
   <span>GitHub</span><span>Open Source</span><span>Community</span>
@@ -93,8 +99,9 @@
 <div class="section-head reveal"><div>
 <p class="eyebrow">PROJECTS</p>
 <h2>Latest things<br><span>I've built.</span></h2>
-<p class="section-subtitle">Automatically synced from my GitHub repositories. The six latest-updated projects below are refreshed daily.</p>
+<p class="section-subtitle">Automatically synced from my GitHub repositories. The six latest-updated projects below are refreshed weekly.</p>
 </div></div>
+<div id="project-filters" class="project-filters" aria-label="Filter projects by language"></div>
 <div id="project-grid" class="projects dynamic-projects" aria-live="polite">
   <div class="project-loading">Loading projects…</div>
 </div>
