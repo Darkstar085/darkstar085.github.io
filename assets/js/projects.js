@@ -1,0 +1,73 @@
+import { hydrateIcons, escapeHtml } from "./utils.js";
+
+let allProjects = [];
+
+function projectTone(i) {
+  return ["purple-icon", "blue-icon", "green-icon", "orange-icon", "cyan-icon"][i % 5];
+}
+
+function projectIcon(language) {
+  const map = {
+    JavaScript: "braces",
+    TypeScript: "braces",
+    Python: "file-code-2",
+    Java: "coffee",
+    Kotlin: "code-2",
+    "C++": "code-2",
+    C: "code-2",
+    Shell: "terminal",
+    HTML: "file-code",
+    CSS: "palette"
+  };
+  return map[language] || "folder-git-2";
+}
+
+function renderProjects(filter = "All") {
+  const grid = document.querySelector("#project-grid");
+  if (!grid) return;
+  const list = filter === "All" ? allProjects : allProjects.filter(p => (p.language || "Other") === filter);
+  grid.innerHTML = list.slice(0, 6).map((p, i) => `
+    <a class="project reveal visible" data-repo href="${escapeHtml(p.html_url)}" target="_blank" rel="noopener noreferrer">
+      <div class="project-icon ${projectTone(i)}"><i data-icon="${projectIcon(p.language)}" aria-hidden="true"></i></div>
+      <p>${escapeHtml(p.category || "GITHUB PROJECT")}</p>
+      <h3>${escapeHtml(p.name)}</h3>
+      <span class="project-desc">${escapeHtml(p.description || "Open-source project by Darkstar085.")}</span>
+      <div class="project-meta">
+        ${p.language ? `<span>${escapeHtml(p.language)}</span>` : ""}
+        <span class="repo-stars">★ ${Number(p.stargazers_count || 0)}</span>
+        <span>Updated ${escapeHtml(p.updated_label || "")}</span>
+      </div>
+    </a>`).join("");
+  hydrateIcons(grid);
+}
+
+export function getProjects() {
+  return allProjects;
+}
+
+export async function loadProjects() {
+  const grid = document.querySelector("#project-grid");
+  const filtersEl = document.querySelector("#project-filters");
+  if (!grid) return;
+  try {
+    const res = await fetch("data/featured-projects.json", { cache: "no-store" });
+    if (!res.ok) throw new Error("projects.json unavailable");
+    const projects = await res.json();
+    if (!Array.isArray(projects) || !projects.length) throw new Error("No projects");
+    allProjects = projects;
+    if (filtersEl) {
+      const langs = ["All", ...new Set(projects.map(p => p.language || "Other"))];
+      filtersEl.innerHTML = langs.map((lang, idx) => `<button type="button" class="filter-pill${idx === 0 ? " active" : ""}" data-filter="${escapeHtml(lang)}">${escapeHtml(lang)}</button>`).join("");
+      filtersEl.addEventListener("click", e => {
+        const btn = e.target.closest(".filter-pill");
+        if (!btn) return;
+        filtersEl.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderProjects(btn.getAttribute("data-filter") || "All");
+      });
+    }
+    renderProjects("All");
+  } catch {
+    grid.innerHTML = '<div class="project-loading">Projects are temporarily unavailable. The weekly GitHub sync will refresh this section automatically.</div>';
+  }
+}
