@@ -32,7 +32,7 @@ def main():
         if updated:
             try:
                 dt = datetime.fromisoformat(updated.replace("Z","+00:00"))
-                label = dt.astimezone(timezone.utc).strftime("%b %Y")
+                label = dt.astimezone(timezone.utc).strftime("%d %b %Y")
             except ValueError:
                 label = updated[:10]
         result.append({

@@ -200,6 +200,25 @@ body.light-theme .terminal-input {
   flex: 1;
   max-height: 360px;
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) transparent;
+}
+
+.terminal-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.terminal-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.terminal-body::-webkit-scrollbar-thumb {
+  background: rgba(0, 229, 255, 0.35);
+  border-radius: 999px;
+}
+
+.terminal-body::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
 }
 
 .terminal-body p {
@@ -259,11 +278,24 @@ body.light-theme .terminal-input {
   border-radius: 99px;
 }
 
+.terminal-input-wrap {
+  margin-top: 8px;
+}
+
 .terminal-input-row {
   display: flex;
   align-items: center;
-  margin-top: 8px;
 }
+
+.zork-prompt {
+  color: var(--text-soft);
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.cyan-txt { color: var(--accent); }
+.emerald-txt { color: var(--accent-2); }
+.amber-txt { color: #fbbf24; }
 
 .terminal-input {
   flex: 1;
@@ -273,6 +305,53 @@ body.light-theme .terminal-input {
   color: #f8fafc;
   font-family: var(--font-mono);
   font-size: 0.82rem;
+}
+
+.neofetch-grid {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 10px 0 6px;
+}
+
+.neofetch-logo {
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  border-radius: 18px;
+  background: rgba(0, 229, 255, 0.06);
+  border: 1px solid var(--border);
+  padding: 8px;
+  filter: drop-shadow(0 0 14px var(--accent-glow));
+  flex-shrink: 0;
+}
+
+.neofetch-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.neofetch-title {
+  font-weight: 700;
+  color: var(--accent-2);
+  margin-bottom: 4px !important;
+}
+
+.neofetch-title span {
+  color: var(--text-soft);
+}
+
+.neofetch-palette {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.neofetch-palette i {
+  width: 14px;
+  height: 10px;
+  border-radius: 3px;
+  display: inline-block;
 }
 
 .about-bento {
@@ -345,6 +424,11 @@ body.light-theme .terminal-input {
   background: var(--bg-card-hover);
 }
 
+.work-card.android:hover { border-color: rgba(61, 220, 132, 0.55); box-shadow: 0 18px 42px rgba(61, 220, 132, 0.16); }
+.work-card.opensource:hover { border-color: rgba(0, 229, 255, 0.55); box-shadow: 0 18px 42px rgba(0, 229, 255, 0.16); }
+.work-card.linux:hover { border-color: rgba(251, 191, 36, 0.55); box-shadow: 0 18px 42px rgba(251, 191, 36, 0.16); }
+.work-card.web:hover { border-color: rgba(56, 189, 248, 0.55); box-shadow: 0 18px 42px rgba(56, 189, 248, 0.16); }
+
 .icon-badge {
   width: 44px;
   height: 44px;
@@ -382,13 +466,20 @@ body.light-theme .github-badge { background: rgba(24, 23, 23, 0.1); color: #1817
 }
 
 .work-tags span {
-  font-size: 0.74rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
   padding: 4px 10px;
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border);
-  color: var(--text-muted);
+  border-radius: 8px;
+  background: rgba(0, 229, 255, 0.08);
+  border: 1px solid rgba(0, 229, 255, 0.22);
+  color: var(--accent);
 }
+
+.work-card.android .work-tags span { background: rgba(61, 220, 132, 0.1); border-color: rgba(61, 220, 132, 0.28); color: #3ddc84; }
+.work-card.linux .work-tags span { background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.28); color: #fbbf24; }
+.work-card.web .work-tags span { background: rgba(56, 189, 248, 0.1); border-color: rgba(56, 189, 248, 0.28); color: #38bdf8; }
 
 .toolkit-block {
   margin-top: 32px;
@@ -426,6 +517,11 @@ body.light-theme .github-badge { background: rgba(24, 23, 23, 0.1); color: #1817
   transform: translateY(-2px);
   border-color: var(--border-strong);
 }
+
+.tool-tile:nth-child(4n+1):hover { border-color: rgba(0, 229, 255, 0.55); box-shadow: 0 12px 28px rgba(0, 229, 255, 0.16); }
+.tool-tile:nth-child(4n+2):hover { border-color: rgba(0, 255, 163, 0.55); box-shadow: 0 12px 28px rgba(0, 255, 163, 0.16); }
+.tool-tile:nth-child(4n+3):hover { border-color: rgba(251, 191, 36, 0.55); box-shadow: 0 12px 28px rgba(251, 191, 36, 0.16); }
+.tool-tile:nth-child(4n+4):hover { border-color: rgba(251, 113, 133, 0.55); box-shadow: 0 12px 28px rgba(251, 113, 133, 0.16); }
 
 .tool-tile .local-icon {
   color: var(--accent-2);
@@ -502,6 +598,12 @@ body.light-theme .github-badge { background: rgba(24, 23, 23, 0.1); color: #1817
   background: var(--bg-card-hover);
 }
 
+.project[data-repo]:has(.purple-icon):hover { border-color: rgba(244, 114, 182, 0.55); box-shadow: 0 18px 42px rgba(244, 114, 182, 0.16); }
+.project[data-repo]:has(.blue-icon):hover { border-color: rgba(56, 189, 248, 0.55); box-shadow: 0 18px 42px rgba(56, 189, 248, 0.16); }
+.project[data-repo]:has(.green-icon):hover { border-color: rgba(52, 211, 153, 0.55); box-shadow: 0 18px 42px rgba(52, 211, 153, 0.16); }
+.project[data-repo]:has(.orange-icon):hover { border-color: rgba(251, 146, 60, 0.55); box-shadow: 0 18px 42px rgba(251, 146, 60, 0.16); }
+.project[data-repo]:has(.cyan-icon):hover { border-color: rgba(0, 229, 255, 0.55); box-shadow: 0 18px 42px rgba(0, 229, 255, 0.16); }
+
 .project-icon {
   width: 40px;
   height: 40px;
@@ -512,6 +614,13 @@ body.light-theme .github-badge { background: rgba(24, 23, 23, 0.1); color: #1817
   background: rgba(0, 229, 255, 0.14);
   color: var(--accent);
   border: 1px solid var(--border-strong);
+  overflow: hidden;
+}
+
+.project-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .project-icon.purple-icon { background: rgba(244, 114, 182, 0.16); color: #f472b6; border-color: rgba(244, 114, 182, 0.35); }
@@ -548,11 +657,51 @@ body.light-theme .github-badge { background: rgba(24, 23, 23, 0.1); color: #1817
 }
 
 .project-meta span {
-  font-size: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
   padding: 4px 10px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border);
-  color: var(--text-muted);
+  border-radius: 8px;
+  background: rgba(0, 229, 255, 0.08);
+  border: 1px solid rgba(0, 229, 255, 0.22);
+  color: var(--accent);
+}
+
+.project-meta .repo-stars {
+  background: rgba(251, 191, 36, 0.1);
+  border-color: rgba(251, 191, 36, 0.28);
+  color: #fbbf24;
+}
+
+.project:has(.purple-icon) .project-meta span:not(.repo-stars) {
+  background: rgba(244, 114, 182, 0.12);
+  border-color: rgba(244, 114, 182, 0.3);
+  color: #f472b6;
+}
+
+.project:has(.blue-icon) .project-meta span:not(.repo-stars) {
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.3);
+  color: #38bdf8;
+}
+
+.project:has(.green-icon) .project-meta span:not(.repo-stars) {
+  background: rgba(52, 211, 153, 0.12);
+  border-color: rgba(52, 211, 153, 0.3);
+  color: #34d399;
+}
+
+.project:has(.orange-icon) .project-meta span:not(.repo-stars) {
+  background: rgba(251, 146, 60, 0.12);
+  border-color: rgba(251, 146, 60, 0.3);
+  color: #fb923c;
+}
+
+.project:has(.cyan-icon) .project-meta span:not(.repo-stars) {
+  background: rgba(0, 229, 255, 0.12);
+  border-color: rgba(0, 229, 255, 0.3);
+  color: #00e5ff;
 }
 
 .project-loading {
@@ -617,6 +766,10 @@ body.light-theme .contact-note {
   transform: translateY(-2px);
   border-color: var(--border-strong);
 }
+
+.x-card:hover { border-color: rgba(240, 246, 252, 0.45); box-shadow: 0 12px 30px rgba(240, 246, 252, 0.1); }
+.insta-card:hover { border-color: rgba(244, 63, 94, 0.55); box-shadow: 0 12px 30px rgba(244, 63, 94, 0.16); }
+.telegram-card:hover { border-color: rgba(56, 189, 248, 0.55); box-shadow: 0 12px 30px rgba(56, 189, 248, 0.16); }
 
 .contact-icon {
   width: 38px;

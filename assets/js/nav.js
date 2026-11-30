@@ -37,10 +37,16 @@ export function initNav() {
 
   sectionTargets.forEach(s => spy.observe(s));
 
+  const progress = document.querySelector("#scroll-progress");
   window.addEventListener("scroll", () => {
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - window.innerHeight;
+    if (progress && max > 0) {
+      progress.style.width = `${Math.min(100, (window.scrollY / max) * 100)}%`;
+    }
     if (window.scrollY < 120) {
       setActive("home");
-    } else if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+    } else if (window.innerHeight + window.scrollY >= doc.scrollHeight - 24) {
       setActive("contact");
     }
   }, { passive: true });

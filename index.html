@@ -14,17 +14,21 @@
 <meta name="twitter:description" content="Android, AOSP, Linux and open-source development by Sipun Ku Mahanta (Darkstar085).">
 <title>Darkstar085 - Developer</title>
 <link rel="icon" href="assets/logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 <script defer src="https://unpkg.com/lucide@latest"></script>
 <script type="module" src="assets/js/main.js"></script>
 </head>
 <body>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 <div class="bg-mesh" aria-hidden="true"></div>
 <div class="cursor-glow" aria-hidden="true"></div>
 
 <header class="nav-wrap">
   <nav class="nav" aria-label="Primary">
-    <a class="brand" href="#home"><img class="brand-logo" src="assets/logo.png" alt="Darkstar085 logo"><span>DARKSTAR<em>085</em></span></a>
+    <a class="brand" href="#home" aria-label="Darkstar085 Home"><img class="brand-logo" src="assets/logo.png" alt="Darkstar085 logo"></a>
     <div class="nav-links">
       <a class="active" href="#home"><i data-icon="home" aria-hidden="true"></i><span>Home</span></a>
       <a href="#about"><i data-icon="user-round" aria-hidden="true"></i><span>About</span></a>
@@ -64,22 +68,34 @@
             <b aria-hidden="true">●</b>
           </div>
           <div class="terminal-body" id="terminal-body">
-            <p><span class="prompt">$</span> neofetch --developer</p>
-            <p class="indent"><span class="cyan">OS</span> Linux</p>
-            <p class="indent"><span class="cyan">Focus</span> Android / AOSP</p>
-            <p class="indent"><span class="cyan">Workflow</span> Git · Gerrit · CI</p>
-            <p class="indent"><span class="cyan">Tools</span> Kotlin · Python · Bash</p>
-            <p class="indent"><span class="cyan">Mode</span> Build / Debug / Repeat</p>
-            <br>
-            <p><span class="prompt">$</span> ./build-rom.sh <span class="purple">--clean</span></p>
-            <div class="progress"><span></span></div>
-            <p class="success">✓ Build environment ready</p>
-            <p class="success">✓ Device tree synced</p>
-            <p class="success">✓ Starting compilation...</p>
-            <p class="terminal-hint">Type <code>help</code> for interactive commands</p>
-            <form class="terminal-input-row" id="terminal-form" autocomplete="off">
-              <span class="prompt">$</span>
-              <input id="terminal-input" class="terminal-input" type="text" aria-label="Terminal command input" placeholder="help" spellcheck="false">
+            <p class="zork-prompt">┌─[<span class="cyan-txt">darkstar</span>][<span class="emerald-txt">dev</span>][<span class="amber-txt">±</span>][<span class="cyan-txt">main ✓</span>][~]</p>
+            <p><span class="prompt">└─▪</span> neofetch --developer</p>
+            <div class="neofetch-grid">
+              <img class="neofetch-logo" src="assets/logo.png" alt="Darkstar085 logo">
+              <div class="neofetch-info">
+                <p class="neofetch-title">darkstar<span>@</span>dev</p>
+                <p><span class="cyan">OS</span> Linux</p>
+                <p><span class="cyan">Device</span> Galaxy S23 Ultra (dm3q)</p>
+                <p><span class="cyan">Shell</span> bash</p>
+                <p><span class="cyan">Focus</span> AOSP · Apps · Linux</p>
+                <p><span class="cyan">Tools</span> Kotlin · Python · Bash</p>
+                <div class="neofetch-palette" aria-hidden="true">
+                  <i style="background:#00e5ff"></i>
+                  <i style="background:#00ffa3"></i>
+                  <i style="background:#fbbf24"></i>
+                  <i style="background:#fb7185"></i>
+                  <i style="background:#38bdf8"></i>
+                  <i style="background:#f3f7ff"></i>
+                </div>
+              </div>
+            </div>
+            <p class="terminal-hint">Type <code>help</code> for interactive commands (Tab to autocomplete)</p>
+            <form class="terminal-input-wrap" id="terminal-form" autocomplete="off">
+              <p class="zork-prompt">┌─[<span class="cyan-txt">darkstar</span>][<span class="emerald-txt">dev</span>][<span class="amber-txt">±</span>][<span class="cyan-txt">main ✓</span>][~]</p>
+              <div class="terminal-input-row">
+                <span class="prompt">└─▪</span>
+                <input id="terminal-input" class="terminal-input" type="text" aria-label="Terminal command input" placeholder="help" spellcheck="false">
+              </div>
             </form>
           </div>
         </div>
@@ -170,6 +186,12 @@
         <div class="bento-card tool-tile"><i data-icon="palette" aria-hidden="true"></i><strong>CSS</strong><span>Web</span></div>
         <div class="bento-card tool-tile"><i data-icon="braces" aria-hidden="true"></i><strong>JavaScript</strong><span>Web</span></div>
         <div class="bento-card tool-tile"><i data-icon="code-xml" aria-hidden="true"></i><strong>VS Code</strong><span>Editor</span></div>
+        <div class="bento-card tool-tile"><i data-icon="smartphone" aria-hidden="true"></i><strong>Android Studio</strong><span>IDE</span></div>
+        <div class="bento-card tool-tile"><i data-icon="bot" aria-hidden="true"></i><strong>ChatGPT</strong><span>AI Assistant</span></div>
+        <div class="bento-card tool-tile"><i data-icon="server" aria-hidden="true"></i><strong>Linux</strong><span>OS / Env</span></div>
+        <div class="bento-card tool-tile"><i data-icon="box" aria-hidden="true"></i><strong>Docker</strong><span>Containers</span></div>
+        <div class="bento-card tool-tile"><i data-icon="hammer" aria-hidden="true"></i><strong>Gradle</strong><span>Build System</span></div>
+        <div class="bento-card tool-tile"><i data-icon="usb" aria-hidden="true"></i><strong>ADB</strong><span>Debugging</span></div>
       </div>
     </div>
   </section>
@@ -232,5 +254,11 @@
   <span>Code · Build · Optimize · Repeat.</span>
   <a href="#home">Back to top ↑</a>
 </footer>
+<div class="palette-backdrop" id="cmd-palette" hidden>
+  <div class="palette-box" role="dialog" aria-label="Command palette">
+    <input id="palette-input" class="palette-input" type="text" placeholder="Type a command or section..." autocomplete="off" spellcheck="false">
+    <div id="palette-list" class="palette-list"></div>
+  </div>
+</div>
 </body>
 </html>

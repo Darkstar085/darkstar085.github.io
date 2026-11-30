@@ -28,8 +28,7 @@ function renderProjects(filter = "All") {
   const list = filter === "All" ? allProjects : allProjects.filter(p => (p.language || "Other") === filter);
   grid.innerHTML = list.slice(0, 6).map((p, i) => `
     <a class="project reveal visible" data-repo href="${escapeHtml(p.html_url)}" target="_blank" rel="noopener noreferrer">
-      <div class="project-icon ${projectTone(i)}"><i data-icon="${projectIcon(p.language)}" aria-hidden="true"></i></div>
-      <p>${escapeHtml(p.category || "GITHUB PROJECT")}</p>
+      <div class="project-icon ${projectTone(i)}">${p.logo ? `<img class="project-logo" src="${escapeHtml(p.logo)}" alt="${escapeHtml(p.name)} logo" loading="lazy">` : `<i data-icon="${projectIcon(p.language)}" aria-hidden="true"></i>`}</div>
       <h3>${escapeHtml(p.name)}</h3>
       <span class="project-desc">${escapeHtml(p.description || "Open-source project by Darkstar085.")}</span>
       <div class="project-meta">
@@ -55,6 +54,11 @@ export async function loadProjects() {
     const projects = await res.json();
     if (!Array.isArray(projects) || !projects.length) throw new Error("No projects");
     allProjects = projects;
+    const starsEl = document.querySelector("#about .stats-grid article:nth-child(2) strong");
+    if (starsEl) {
+      const totalStars = projects.reduce((sum, p) => sum + Number(p.stargazers_count || 0), 0);
+      if (totalStars > 0) starsEl.textContent = `${totalStars}+`;
+    }
     if (filtersEl) {
       const langs = ["All", ...new Set(projects.map(p => p.language || "Other"))];
       filtersEl.innerHTML = langs.map((lang, idx) => `<button type="button" class="filter-pill${idx === 0 ? " active" : ""}" data-filter="${escapeHtml(lang)}">${escapeHtml(lang)}</button>`).join("");

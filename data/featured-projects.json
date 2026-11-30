@@ -1,12 +1,21 @@
 [
   {
+    "name": "app-updater",
+    "html_url": "https://github.com/Darkstar085/app-updater",
+    "description": "Automated Application release tracker",
+    "language": "CSS",
+    "stargazers_count": 1,
+    "category": "GITHUB PROJECT",
+    "updated_label": "29 Nov 2026"
+  },
+  {
     "name": "Playora",
     "html_url": "https://github.com/Darkstar085/Playora",
-    "description": "Android video player with FFmpeg decoding and advanced subtitle support.",
+    "description": "Android video player like old days MX player",
     "language": "Kotlin",
     "stargazers_count": 0,
     "category": "GITHUB PROJECT",
-    "updated_label": "Nov 2026"
+    "updated_label": "28 Nov 2026"
   },
   {
     "name": "nextlib-extended",
@@ -15,7 +24,7 @@
     "language": "Kotlin",
     "stargazers_count": 0,
     "category": "GITHUB PROJECT",
-    "updated_label": "Nov 2026"
+    "updated_label": "23 Nov 2026"
   },
   {
     "name": "Jaudiotagger-kotlin",
@@ -24,7 +33,7 @@
     "language": "Kotlin",
     "stargazers_count": 1,
     "category": "GITHUB PROJECT",
-    "updated_label": "Nov 2026"
+    "updated_label": "17 Nov 2026"
   },
   {
     "name": "SpeedIndicator",
@@ -33,16 +42,7 @@
     "language": "Kotlin",
     "stargazers_count": 6,
     "category": "GITHUB PROJECT",
-    "updated_label": "Nov 2026"
-  },
-  {
-    "name": "app-updater",
-    "html_url": "https://github.com/Darkstar085/app-updater",
-    "description": "Automated Application release tracker",
-    "language": "Python",
-    "stargazers_count": 1,
-    "category": "GITHUB PROJECT",
-    "updated_label": "Nov 2026"
+    "updated_label": "12 Nov 2026"
   },
   {
     "name": "odisha-epaper",
@@ -51,6 +51,6 @@
     "language": "Python",
     "stargazers_count": 1,
     "category": "GITHUB PROJECT",
-    "updated_label": "Nov 2026"
+    "updated_label": "12 Nov 2026"
   }
 ]
