@@ -32,29 +32,29 @@ Both GitHub Actions workflows support scheduled and manual runs.
 | Workflow | Schedule (UTC) | Manual options |
 |---|---|---|
 | Sync featured projects | Every Wednesday, 05:30 UTC (11:00 AM IST) | Run sync immediately |
-| Cleanup old deployments | Every Sunday, 03:43 UTC | Retention days and dry-run preview |
+| Cleanup deployments and Actions runs | Every Sunday, 03:43 UTC | Retention days and dry-run preview |
 
-The cleanup workflow only targets deployments whose latest status is \`inactive\`. Scheduled runs perform cleanup; manual runs default to a dry-run preview. Turn off **dry_run** when manually running the workflow to delete matching deployments.
+The cleanup workflow removes deployments whose latest status is `inactive` and completed Actions runs older than the retention period. Deleting an Actions run also removes its logs and associated artifacts. Active or queued runs are kept. Scheduled runs perform cleanup; manual runs default to a dry-run preview. Turn off **dry_run** when manually running the workflow to delete matching deployments and runs.
 
 The project sync keeps the six most recently updated, non-fork, non-archived repositories. It validates the GitHub response and writes the JSON file atomically so a failed or empty response cannot erase the current list.
 
 ### Run the project sync locally
 
-\`\`\`bash
+```bash
 python tools/sync_projects.py
-\`\`\`
+```
 
-Set \`GITHUB_TOKEN\` if you need authenticated API access or higher rate limits.
+Set `GITHUB_TOKEN` if you need authenticated API access or higher rate limits.
 
 ### Run the sync tests
 
-\`\`\`bash
+```bash
 python -m unittest discover -s tests -v
-\`\`\`
+```
 
 ## 📁 Project structure
 
-\`\`\`text
+```text
 darkstar085.github.io/
 ├── index.html
 ├── assets/
@@ -72,19 +72,19 @@ darkstar085.github.io/
     └── workflows/
         ├── cleanup-deployments.yml
         └── sync-projects.yml
-\`\`\`
+```
 
 ## 💻 Running the website locally
 
 No framework or build step is required.
 
-\`\`\`bash
+```bash
 git clone https://github.com/Darkstar085/darkstar085.github.io.git
 cd darkstar085.github.io
 python -m http.server 5500
-\`\`\`
+```
 
-Open \`http://127.0.0.1:5500/\` in your browser.
+Open `http://127.0.0.1:5500/` in your browser.
 
 ## 🚀 Publishing
 
@@ -99,7 +99,7 @@ The static website can be hosted directly with GitHub Pages or another static ho
 
 ## 📄 License
 
-This project is released under the **MIT License**. See [\`LICENSE\`](LICENSE).
+This project is released under the **MIT License**. See [`LICENSE`](LICENSE).
 
 ---
 
