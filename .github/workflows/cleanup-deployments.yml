@@ -91,21 +91,16 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          cutoff="$(date -u -d "${RETENTION_DAYS} days ago" +%s)"
-          cutoff_date="$(date -u -d "@${cutoff}" +%Y-%m-%d)"
+          cutoff="$(date -u -d "${RETENTION_DAYS} days ago" +%Y-%m-%dT%H:%M:%SZ)"
 
           gh api --paginate \
             -H "Accept: application/vnd.github+json" \
             -H "X-GitHub-Api-Version: 2022-11-28" \
-            -f per_page=100 \
-            -f "created=<${cutoff_date}" \
-            "/repos/${REPOSITORY}/actions/runs" \
-            --jq '.workflow_runs[] | select(.status == "completed") | [.id, .created_at, .name] | @tsv' |
+            "/repos/${REPOSITORY}/actions/runs?per_page=100" |
+          jq -r --arg cutoff "$cutoff" '.workflow_runs[] | select(.status == "completed" and .created_at < $cutoff) | [.id, .created_at, .name] | @tsv' |
           while IFS=$'\t' read -r run_id created_at run_name; do
             [[ -n "$run_id" && -n "$created_at" ]] || continue
             [[ "$run_id" != "$GITHUB_RUN_ID" ]] || continue
-            created_ts="$(date -u -d "$created_at" +%s)"
-            if (( created_ts >= cutoff )); then continue; fi
 
             if [[ "$DRY_RUN" == "true" ]]; then
               echo "Would delete Actions run ${run_id}: ${run_name} (${created_at})"
