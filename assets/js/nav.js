@@ -38,7 +38,11 @@ export function initNav() {
   sectionTargets.forEach(s => spy.observe(s));
 
   window.addEventListener("scroll", () => {
-    if (window.scrollY < 120) setActive("home");
+    if (window.scrollY < 120) {
+      setActive("home");
+    } else if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+      setActive("contact");
+    }
   }, { passive: true });
 
   const menu = document.querySelector(".menu");

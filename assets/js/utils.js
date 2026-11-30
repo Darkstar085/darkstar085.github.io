@@ -1,23 +1,34 @@
+const BRAND_ICONS = new Set(["github", "x", "instagram", "telegram"]);
+
 export async function hydrateIcons(scope = document) {
-  const nodes = [...scope.querySelectorAll("[data-icon]")];
-  await Promise.all(nodes.map(async node => {
-    const name = node.getAttribute("data-icon");
-    if (!name) return;
+  const brandNodes = [];
+  scope.querySelectorAll("[data-icon]").forEach(node => {
+    const raw = node.getAttribute("data-icon");
+    if (!raw) return;
+    if (BRAND_ICONS.has(raw)) {
+      brandNodes.push({ node, name: raw });
+    } else {
+      node.setAttribute("data-lucide", raw);
+      node.classList.add("local-icon");
+    }
+  });
+
+  window.lucide?.createIcons({ attrs: { class: "local-icon" } });
+
+  await Promise.all(brandNodes.map(async ({ node, name }) => {
     try {
       const res = await fetch(`assets/icons/${encodeURIComponent(name)}.svg`, { cache: "force-cache" });
-      if (!res.ok) throw new Error(name);
+      if (!res.ok) return;
       const tpl = document.createElement("template");
       tpl.innerHTML = (await res.text()).trim();
       const svg = tpl.content.firstElementChild;
-      if (!svg) throw new Error(name);
+      if (!svg) return;
       svg.setAttribute("aria-hidden", "true");
       svg.removeAttribute("width");
       svg.removeAttribute("height");
       svg.classList.add("local-icon");
       node.replaceWith(svg);
-    } catch {
-      node.remove();
-    }
+    } catch {}
   }));
 }
 

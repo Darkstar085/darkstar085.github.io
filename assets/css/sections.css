@@ -78,9 +78,10 @@
 }
 
 .btn.primary {
-  background: linear-gradient(135deg, var(--accent), #5b3df5);
-  color: #fff;
-  box-shadow: 0 10px 24px var(--accent-glow);
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #041019;
+  font-weight: 700;
+  box-shadow: 0 10px 26px var(--accent-glow);
 }
 
 .btn.primary:hover {
@@ -114,7 +115,48 @@
 }
 
 body.light-theme .terminal-card {
-  background: #141726;
+  background: rgba(255, 255, 255, 0.92);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+body.light-theme .terminal-top {
+  background: rgba(0, 136, 169, 0.06);
+  border-bottom-color: var(--border);
+  color: var(--text-muted);
+}
+
+body.light-theme .terminal-body .indent {
+  color: var(--text-muted);
+}
+
+body.light-theme .terminal-body .cyan {
+  color: var(--accent);
+}
+
+body.light-theme .terminal-body .purple {
+  color: var(--accent-2);
+}
+
+body.light-theme .terminal-body .success {
+  color: var(--success);
+}
+
+body.light-theme .terminal-hint {
+  color: var(--text-soft);
+}
+
+body.light-theme .terminal-hint code {
+  color: var(--text);
+  background: rgba(0, 136, 169, 0.1);
+}
+
+body.light-theme .progress {
+  background: rgba(0, 136, 169, 0.12);
+}
+
+body.light-theme .terminal-input {
+  color: var(--text);
 }
 
 .terminal-top {
@@ -181,7 +223,7 @@ body.light-theme .terminal-card {
 }
 
 .terminal-body .purple {
-  color: #a78bfa;
+  color: #00ffa3;
 }
 
 .terminal-body .success {
@@ -310,10 +352,16 @@ body.light-theme .terminal-card {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgba(124, 92, 255, 0.14);
-  color: var(--accent-2);
-  border: 1px solid var(--border);
+  background: rgba(0, 229, 255, 0.14);
+  color: var(--accent);
+  border: 1px solid var(--border-strong);
 }
+
+.android-badge { background: rgba(61, 220, 132, 0.16); color: #3ddc84; border-color: rgba(61, 220, 132, 0.35); }
+.github-badge { background: rgba(240, 246, 252, 0.14); color: #f0f6fc; border-color: rgba(240, 246, 252, 0.3); }
+body.light-theme .github-badge { background: rgba(24, 23, 23, 0.1); color: #181717; border-color: rgba(24, 23, 23, 0.25); }
+.linux-badge { background: rgba(251, 191, 36, 0.16); color: #fbbf24; border-color: rgba(251, 191, 36, 0.35); }
+.web-badge { background: rgba(56, 189, 248, 0.16); color: #38bdf8; border-color: rgba(56, 189, 248, 0.35); }
 
 .work-card h3 {
   margin: 0;
@@ -384,6 +432,11 @@ body.light-theme .terminal-card {
   font-size: 1.15rem;
 }
 
+.tool-tile:nth-child(4n+1) .local-icon { color: #00e5ff; }
+.tool-tile:nth-child(4n+2) .local-icon { color: #00ffa3; }
+.tool-tile:nth-child(4n+3) .local-icon { color: #fbbf24; }
+.tool-tile:nth-child(4n+4) .local-icon { color: #fb7185; }
+
 .tool-tile strong {
   font-size: 0.9rem;
 }
@@ -417,9 +470,10 @@ body.light-theme .terminal-card {
 }
 
 .filter-pill.active {
-  background: linear-gradient(135deg, var(--accent), #5b3df5);
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
   border-color: transparent;
-  color: #fff;
+  color: #041019;
+  font-weight: 700;
 }
 
 .dynamic-projects {
@@ -455,10 +509,16 @@ body.light-theme .terminal-card {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgba(124, 92, 255, 0.14);
-  color: var(--accent-2);
-  border: 1px solid var(--border);
+  background: rgba(0, 229, 255, 0.14);
+  color: var(--accent);
+  border: 1px solid var(--border-strong);
 }
+
+.project-icon.purple-icon { background: rgba(244, 114, 182, 0.16); color: #f472b6; border-color: rgba(244, 114, 182, 0.35); }
+.project-icon.blue-icon { background: rgba(56, 189, 248, 0.16); color: #38bdf8; border-color: rgba(56, 189, 248, 0.35); }
+.project-icon.green-icon { background: rgba(52, 211, 153, 0.16); color: #34d399; border-color: rgba(52, 211, 153, 0.35); }
+.project-icon.orange-icon { background: rgba(251, 146, 60, 0.16); color: #fb923c; border-color: rgba(251, 146, 60, 0.35); }
+.project-icon.cyan-icon { background: rgba(0, 229, 255, 0.16); color: #00e5ff; border-color: rgba(0, 229, 255, 0.35); }
 
 .project[data-repo] p {
   margin: 0;
@@ -565,10 +625,15 @@ body.light-theme .contact-note {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgba(124, 92, 255, 0.14);
-  color: var(--accent-2);
+  background: rgba(0, 229, 255, 0.14);
+  color: var(--accent);
   flex-shrink: 0;
 }
+
+.x-icon { background: rgba(240, 246, 252, 0.14); color: #f0f6fc; }
+body.light-theme .x-icon { background: rgba(24, 23, 23, 0.1); color: #181717; }
+.insta-icon { background: rgba(244, 63, 94, 0.16); color: #fb7185; }
+.telegram-icon { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
 
 .contact-card span:not(.contact-icon),
 .contact-note span {

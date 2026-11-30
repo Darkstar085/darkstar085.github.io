@@ -12,7 +12,7 @@ export function initTerminal() {
 
   const commands = {
     help: () => ["Available: whoami, skills, projects, theme, clear"],
-    whoami: () => ["Sipun Ku Mahanta (Darkstar085) — Android / AOSP & Linux dev"],
+    whoami: () => ["Sipun Ku Mahanta (Darkstar085) - Android / AOSP & Linux dev"],
     skills: () => ["C/C++, Kotlin, Java, Python, Bash, Git, Gerrit, GitHub Actions"],
     projects: () => {
       const list = getProjects();
