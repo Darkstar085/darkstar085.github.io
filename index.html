@@ -29,7 +29,7 @@
 <header class="nav-wrap">
   <nav class="nav" aria-label="Primary">
     <a class="brand" href="#home" aria-label="Darkstar085 Home"><img class="brand-logo" src="assets/logo.png" alt="Darkstar085 logo"></a>
-    <div class="nav-links">
+    <div class="nav-links" id="primary-navigation">
       <a class="active" href="#home"><i data-icon="home" aria-hidden="true"></i><span>Home</span></a>
       <a href="#about"><i data-icon="user-round" aria-hidden="true"></i><span>About</span></a>
       <a href="#work"><i data-icon="layers-3" aria-hidden="true"></i><span>Work</span></a>
@@ -41,7 +41,7 @@
         <span class="theme-icon"><i data-icon="sun" aria-hidden="true"></i></span>
         <span class="theme-label">Theme</span>
       </button>
-      <button class="menu" type="button" aria-label="Open menu"><i data-icon="menu" aria-hidden="true"></i></button>
+      <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-navigation"><i data-icon="menu" aria-hidden="true"></i></button>
     </div>
   </nav>
 </header>
@@ -255,9 +255,9 @@
   <a href="#home">Back to top ↑</a>
 </footer>
 <div class="palette-backdrop" id="cmd-palette" hidden>
-  <div class="palette-box" role="dialog" aria-label="Command palette">
-    <input id="palette-input" class="palette-input" type="text" placeholder="Type a command or section..." autocomplete="off" spellcheck="false">
-    <div id="palette-list" class="palette-list"></div>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-label="Command palette">
+    <input id="palette-input" class="palette-input" type="text" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="palette-list" placeholder="Type a command or section..." autocomplete="off" spellcheck="false">
+    <div id="palette-list" class="palette-list" role="listbox" aria-label="Commands"></div>
   </div>
 </div>
 </body>

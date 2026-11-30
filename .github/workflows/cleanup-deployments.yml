@@ -10,59 +10,78 @@ on:
         required: false
         default: "7"
         type: string
+      dry_run:
+        description: "Preview deletions without removing deployments"
+        required: false
+        default: true
+        type: boolean
 
 permissions:
   contents: read
+  deployments: write
+
+concurrency:
+  group: cleanup-deployments
+  cancel-in-progress: false
 
 jobs:
   cleanup:
     runs-on: ubuntu-latest
     env:
-      GH_TOKEN: ${{ secrets.GH_TOKEN }}
-      RETENTION_DAYS: ${{ inputs.older_than_days || '7' }}
+      GH_TOKEN: \${{ github.token }}
+      REPOSITORY: \${{ github.repository }}
+      RETENTION_DAYS: \${{ inputs.older_than_days || '7' }}
+      DRY_RUN: \${{ inputs.dry_run || false }}
 
     steps:
-      - name: Validate GH_TOKEN
+      - name: Validate inputs
+        shell: bash
         run: |
-          if [ -z "$GH_TOKEN" ]; then
-            echo "GH_TOKEN secret is not configured."
+          set -euo pipefail
+          if ! [[ "$RETENTION_DAYS" =~ ^[1-9][0-9]{0,3}$ ]] || (( RETENTION_DAYS > 3650 )); then
+            echo "::error::older_than_days must be an integer from 1 to 3650."
+            exit 1
+          fi
+          if [[ "$DRY_RUN" != "true" && "$DRY_RUN" != "false" ]]; then
+            echo "::error::dry_run must be true or false."
             exit 1
           fi
 
-      - name: Delete old inactive deployments
-        env:
-          REPOSITORY: ${{ github.repository }}
+      - name: Preview or delete old inactive deployments
+        shell: bash
         run: |
           set -euo pipefail
-
-          cutoff="$(date -u -d "${RETENTION_DAYS} days ago" +%s)"
-          echo "Removing inactive deployments created before $(date -u -d "@${cutoff}")"
+          cutoff="$(date -u -d "\${RETENTION_DAYS} days ago" +%s)"
+          echo "Retention: \${RETENTION_DAYS} days"
+          echo "Mode: $([[ "$DRY_RUN" == "true" ]] && echo "dry run" || echo "delete")"
 
           gh api --paginate \
             -H "Accept: application/vnd.github+json" \
-            -H "X-GitHub-Api-Version: 2026-03-10" \
-            "/repos/${REPOSITORY}/deployments?per_page=100" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "/repos/\${REPOSITORY}/deployments?per_page=100" \
             --jq '.[] | [.id, .created_at] | @tsv' |
           while IFS=$'\t' read -r deployment_id created_at; do
+            [[ -n "$deployment_id" && -n "$created_at" ]] || continue
             created_ts="$(date -u -d "$created_at" +%s)"
-
-            if [ "$created_ts" -ge "$cutoff" ]; then
-              continue
-            fi
+            if (( created_ts >= cutoff )); then continue; fi
 
             state="$(gh api \
               -H "Accept: application/vnd.github+json" \
-              -H "X-GitHub-Api-Version: 2026-03-10" \
-              "/repos/${REPOSITORY}/deployments/${deployment_id}/statuses?per_page=1" \
+              -H "X-GitHub-Api-Version: 2022-11-28" \
+              "/repos/\${REPOSITORY}/deployments/\${deployment_id}/statuses?per_page=1" \
               --jq '.[0].state // "unknown"')"
 
-            if [ "$state" = "inactive" ]; then
-              echo "Deleting inactive deployment ${deployment_id} (${created_at})"
-              gh api --method DELETE \
-                -H "Accept: application/vnd.github+json" \
-                -H "X-GitHub-Api-Version: 2026-03-10" \
-                "/repos/${REPOSITORY}/deployments/${deployment_id}"
+            if [[ "$state" == "inactive" ]]; then
+              if [[ "$DRY_RUN" == "true" ]]; then
+                echo "Would delete deployment \${deployment_id} (\${created_at})"
+              else
+                echo "Deleting inactive deployment \${deployment_id} (\${created_at})"
+                gh api --method DELETE \
+                  -H "Accept: application/vnd.github+json" \
+                  -H "X-GitHub-Api-Version: 2022-11-28" \
+                  "/repos/\${REPOSITORY}/deployments/\${deployment_id}"
+              fi
             else
-              echo "Keeping deployment ${deployment_id}: latest status is ${state}"
+              echo "Keeping deployment \${deployment_id}: latest status is \${state}"
             fi
           done

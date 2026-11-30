@@ -861,9 +861,23 @@ body.light-theme .x-icon { background: rgba(24, 23, 23, 0.1); color: #181717; }
   transition: opacity 0.4s ease, transform 0.4s ease;
 }
 
-.device-card:hover .device-info {
+.device-card:hover .device-info,
+.device-card:focus-within .device-info {
   opacity: 1;
   transform: translateX(0);
+}
+
+@media (hover: none), (max-width: 720px) {
+  .device-info {
+    opacity: 1;
+    transform: none;
+    max-width: 68%;
+  }
+}
+
+.device-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 
 .device-status {

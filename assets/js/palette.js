@@ -15,32 +15,61 @@ export function initPalette() {
     { label: "Open GitHub Profile", hint: "External", run: () => window.open("https://github.com/Darkstar085", "_blank", "noopener") }
   ];
 
-  function render(q = "") {
-    const term = q.trim().toLowerCase();
-    const filtered = actions.filter(a => a.label.toLowerCase().includes(term) || a.hint.toLowerCase().includes(term));
-    list.innerHTML = filtered.map((a, i) => `
-      <button type="button" class="palette-item" data-idx="${i}">
-        <span>${a.label}</span>
-        <kbd>${a.hint}</kbd>
-      </button>`).join("") || '<div class="palette-empty">No matching commands</div>';
-    list.querySelectorAll(".palette-item").forEach((btn, i) => {
-      btn.addEventListener("click", () => {
-        filtered[i].run();
-        close();
-      });
-    });
+  let filtered = actions;
+  let activeIndex = 0;
+  let previousFocus = null;
+
+  function render(query = "") {
+    const term = query.trim().toLowerCase();
+    filtered = actions.filter(a => a.label.toLowerCase().includes(term) || a.hint.toLowerCase().includes(term));
+    activeIndex = 0;
+    list.innerHTML = filtered.map((action, i) =>
+      '<button type="button" role="option" aria-selected="' + (i === 0) +
+      '" id="palette-option-' + i + '" class="palette-item" data-index="' + i + '">' +
+      '<span>' + action.label + '</span><kbd>' + action.hint + '</kbd></button>'
+    ).join("") || '<div class="palette-empty">No matching commands</div>';
+    if (filtered.length) input.setAttribute("aria-activedescendant", "palette-option-0");
+    else input.removeAttribute("aria-activedescendant");
+  }
+
+  function close() {
+    backdrop.hidden = true;
+    input.removeAttribute("aria-activedescendant");
+    previousFocus?.focus();
+  }
+
+  function selectActive() {
+    if (!filtered.length) return;
+    filtered[activeIndex].run();
+    close();
   }
 
   function open() {
+    previousFocus = document.activeElement;
     backdrop.hidden = false;
     input.value = "";
     render();
     input.focus();
   }
 
-  function close() {
-    backdrop.hidden = true;
-  }
+  input.addEventListener("input", () => render(input.value));
+  input.addEventListener("keydown", e => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      if (!filtered.length) return;
+      e.preventDefault();
+      activeIndex = (activeIndex + (e.key === "ArrowDown" ? 1 : -1) + filtered.length) % filtered.length;
+      list.querySelectorAll(".palette-item").forEach((item, i) => {
+        item.setAttribute("aria-selected", String(i === activeIndex));
+      });
+      input.setAttribute("aria-activedescendant", "palette-option-" + activeIndex);
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      selectActive();
+    } else if (e.key === "Tab") {
+      e.preventDefault();
+      input.focus();
+    }
+  });
 
   window.addEventListener("keydown", e => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
@@ -54,6 +83,10 @@ export function initPalette() {
   backdrop.addEventListener("click", e => {
     if (e.target === backdrop) close();
   });
-
-  input.addEventListener("input", () => render(input.value));
+  list.addEventListener("click", e => {
+    const button = e.target.closest(".palette-item");
+    if (!button) return;
+    activeIndex = Number(button.dataset.index);
+    selectActive();
+  });
 }

@@ -2,8 +2,8 @@ export function initNav() {
   const glow = document.querySelector(".cursor-glow");
   window.addEventListener("pointermove", e => {
     if (glow) {
-      glow.style.left = `${e.clientX}px`;
-      glow.style.top = `${e.clientY}px`;
+      glow.style.left = e.clientX + "px";
+      glow.style.top = e.clientY + "px";
     }
   });
 
@@ -14,7 +14,7 @@ export function initNav() {
   }, { threshold: 0.12 });
 
   document.querySelectorAll(".reveal").forEach((el, i) => {
-    el.style.transitionDelay = `${(i % 4) * 70}ms`;
+    el.style.transitionDelay = ((i % 4) * 70) + "ms";
     observer.observe(el);
   });
 
@@ -25,39 +25,42 @@ export function initNav() {
   }).filter(Boolean);
 
   function setActive(id) {
-    links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === `#${id}`));
+    links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + id));
   }
 
   setActive("home");
-
   const spy = new IntersectionObserver(entries => {
     const visible = entries.filter(e => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
     if (visible) setActive(visible.target.id || "home");
   }, { rootMargin: "-25% 0px -60% 0px", threshold: [0, 0.15, 0.35, 0.6] });
-
   sectionTargets.forEach(s => spy.observe(s));
 
   const progress = document.querySelector("#scroll-progress");
   window.addEventListener("scroll", () => {
     const doc = document.documentElement;
     const max = doc.scrollHeight - window.innerHeight;
-    if (progress && max > 0) {
-      progress.style.width = `${Math.min(100, (window.scrollY / max) * 100)}%`;
-    }
-    if (window.scrollY < 120) {
-      setActive("home");
-    } else if (window.innerHeight + window.scrollY >= doc.scrollHeight - 24) {
-      setActive("contact");
-    }
+    if (progress && max > 0) progress.style.width = Math.min(100, (window.scrollY / max) * 100) + "%";
+    if (window.scrollY < 120) setActive("home");
+    else if (window.innerHeight + window.scrollY >= doc.scrollHeight - 24) setActive("contact");
   }, { passive: true });
 
   const menu = document.querySelector(".menu");
   const nav = document.querySelector(".nav-links");
-  menu?.addEventListener("click", () => nav.classList.toggle("open"));
-  links.forEach(a => a.addEventListener("click", () => {
-    nav.classList.remove("open");
-    setActive(a.getAttribute("href").slice(1));
-  }));
+  if (menu && nav) {
+    menu.setAttribute("aria-expanded", "false");
+    menu.addEventListener("click", () => {
+      const expanded = menu.getAttribute("aria-expanded") !== "true";
+      menu.setAttribute("aria-expanded", String(expanded));
+      menu.setAttribute("aria-label", expanded ? "Close menu" : "Open menu");
+      nav.classList.toggle("open", expanded);
+    });
+    links.forEach(a => a.addEventListener("click", () => {
+      nav.classList.remove("open");
+      menu.setAttribute("aria-expanded", "false");
+      menu.setAttribute("aria-label", "Open menu");
+      setActive(a.getAttribute("href").slice(1));
+    }));
+  }
 }
 
 export function initTheme() {
