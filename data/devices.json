@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Samsung Galaxy S23 Ultra",
+    "codename": "dm3q",
+    "status": "Current",
+    "specs": "Snapdragon 8 Gen 2 · 6.8\" QHD+ 120Hz · 5000mAh"
+  },
+  {
+    "name": "Xiaomi Redmi Note 5 Pro",
+    "codename": "whyred",
+    "status": "Previous",
+    "specs": "Snapdragon 636 · 5.99\" FHD+ · 4000mAh"
+  },
+  {
+    "name": "OnePlus Nord",
+    "codename": "avicii",
+    "status": "Previous",
+    "specs": "Snapdragon 765G · 6.44\" AMOLED 90Hz · 4115mAh"
+  },
+  {
+    "name": "Xiaomi Redmi 3S",
+    "codename": "land",
+    "status": "Previous",
+    "specs": "Snapdragon 430 · 5.0\" HD · 4100mAh"
+  }
+]
