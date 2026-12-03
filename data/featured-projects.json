@@ -1,11 +1,18 @@
 [
   {
+    "name": "SpeedIndicator",
+    "html_url": "https://github.com/Darkstar085/SpeedIndicator",
+    "description": "Real-time network speed indicator for Android",
+    "language": "Kotlin",
+    "stargazers_count": 7,
+    "updated_label": "01 Dec 2026"
+  },
+  {
     "name": "app-updater",
     "html_url": "https://github.com/Darkstar085/app-updater",
     "description": "Automated Application release tracker",
     "language": "CSS",
     "stargazers_count": 1,
-    "category": "GITHUB PROJECT",
     "updated_label": "29 Nov 2026"
   },
   {
@@ -14,7 +21,6 @@
     "description": "Android video player like old days MX player",
     "language": "Kotlin",
     "stargazers_count": 0,
-    "category": "GITHUB PROJECT",
     "updated_label": "28 Nov 2026"
   },
   {
@@ -23,7 +29,6 @@
     "description": "Extended AndroidX Media3 (ExoPlayer) library with FFmpeg audio/video decoders, advanced ASS/SSA subtitle rendering, and media metadata & thumbnail extraction.",
     "language": "Kotlin",
     "stargazers_count": 0,
-    "category": "GITHUB PROJECT",
     "updated_label": "23 Nov 2026"
   },
   {
@@ -32,17 +37,7 @@
     "description": "Kotlin Multiplatform library for reading and writing audio metadata and artwork.",
     "language": "Kotlin",
     "stargazers_count": 1,
-    "category": "GITHUB PROJECT",
     "updated_label": "17 Nov 2026"
-  },
-  {
-    "name": "SpeedIndicator",
-    "html_url": "https://github.com/Darkstar085/SpeedIndicator",
-    "description": "Real-time network speed indicator for Android",
-    "language": "Kotlin",
-    "stargazers_count": 6,
-    "category": "GITHUB PROJECT",
-    "updated_label": "12 Nov 2026"
   },
   {
     "name": "odisha-epaper",
@@ -50,7 +45,6 @@
     "description": "Automated Odisha newspaper e-paper downloader and Telegram delivery bot using GitHub Actions.",
     "language": "Python",
     "stargazers_count": 1,
-    "category": "GITHUB PROJECT",
     "updated_label": "12 Nov 2026"
   }
 ]
