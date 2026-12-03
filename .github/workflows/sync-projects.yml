@@ -26,7 +26,7 @@ jobs:
 
       - name: Sync latest 6 repositories
         env:
-          GITHUB_TOKEN: \${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: python tools/sync_projects.py
 
       - name: Commit updated project list
