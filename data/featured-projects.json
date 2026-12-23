@@ -1,5 +1,13 @@
 [
   {
+    "name": "Wallora",
+    "html_url": "https://github.com/Darkstar085/Wallora",
+    "description": "An open-source Android wallpaper app focused on simplicity, beauty, and a clean experience",
+    "language": "Kotlin",
+    "stargazers_count": 2,
+    "updated_label": "17 Dec 2026"
+  },
+  {
     "name": "Darkstar085",
     "html_url": "https://github.com/Darkstar085/Darkstar085",
     "description": "Open-source project by Darkstar085.",
@@ -38,13 +46,5 @@
     "language": "Kotlin",
     "stargazers_count": 0,
     "updated_label": "28 Nov 2026"
-  },
-  {
-    "name": "nextlib-extended",
-    "html_url": "https://github.com/Darkstar085/nextlib-extended",
-    "description": "Extended AndroidX Media3 (ExoPlayer) library with FFmpeg audio/video decoders, advanced ASS/SSA subtitle rendering, and media metadata & thumbnail extraction.",
-    "language": "Kotlin",
-    "stargazers_count": 0,
-    "updated_label": "23 Nov 2026"
   }
 ]
