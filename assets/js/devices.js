@@ -1,5 +1,11 @@
 import { escapeHtml } from "./utils.js";
 
+let allDevices = [];
+
+export function getDevices() {
+  return allDevices;
+}
+
 export async function loadDevices() {
   const grid = document.querySelector("#device-grid");
   if (!grid) return;
@@ -11,6 +17,8 @@ export async function loadDevices() {
       !d || typeof d.name !== "string" || typeof d.codename !== "string" ||
       typeof d.status !== "string" || (d.specs != null && typeof d.specs !== "string")
     )) throw new Error("Invalid devices data");
+
+    allDevices = devices;
 
     grid.innerHTML = devices.map(d => {
       const current = d.status.toLowerCase() === "current";
@@ -25,6 +33,7 @@ export async function loadDevices() {
         '</div></article>';
     }).join("");
   } catch {
+    allDevices = [];
     grid.textContent = "Devices list unavailable.";
   }
 }

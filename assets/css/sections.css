@@ -296,6 +296,7 @@ body.light-theme .terminal-input {
 .cyan-txt { color: var(--accent); }
 .emerald-txt { color: var(--accent-2); }
 .amber-txt { color: #fbbf24; }
+body.light-theme .amber-txt { color: #b45309; }
 
 .terminal-input {
   flex: 1;
@@ -442,10 +443,13 @@ body.light-theme .terminal-input {
 }
 
 .android-badge { background: rgba(61, 220, 132, 0.16); color: #3ddc84; border-color: rgba(61, 220, 132, 0.35); }
+body.light-theme .android-badge { color: #15803d; }
 .github-badge { background: rgba(240, 246, 252, 0.14); color: #f0f6fc; border-color: rgba(240, 246, 252, 0.3); }
 body.light-theme .github-badge { background: rgba(24, 23, 23, 0.1); color: #181717; border-color: rgba(24, 23, 23, 0.25); }
 .linux-badge { background: rgba(251, 191, 36, 0.16); color: #fbbf24; border-color: rgba(251, 191, 36, 0.35); }
+body.light-theme .linux-badge { color: #b45309; }
 .web-badge { background: rgba(56, 189, 248, 0.16); color: #38bdf8; border-color: rgba(56, 189, 248, 0.35); }
+body.light-theme .web-badge { color: #0369a1; }
 
 .work-card h3 {
   margin: 0;
@@ -480,6 +484,9 @@ body.light-theme .github-badge { background: rgba(24, 23, 23, 0.1); color: #1817
 .work-card.android .work-tags span { background: rgba(61, 220, 132, 0.1); border-color: rgba(61, 220, 132, 0.28); color: #3ddc84; }
 .work-card.linux .work-tags span { background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.28); color: #fbbf24; }
 .work-card.web .work-tags span { background: rgba(56, 189, 248, 0.1); border-color: rgba(56, 189, 248, 0.28); color: #38bdf8; }
+body.light-theme .work-card.android .work-tags span { color: #15803d; }
+body.light-theme .work-card.linux .work-tags span { color: #b45309; }
+body.light-theme .work-card.web .work-tags span { color: #0369a1; }
 
 .toolkit-block {
   margin-top: 32px;
@@ -673,6 +680,9 @@ body.light-theme .github-badge { background: rgba(24, 23, 23, 0.1); color: #1817
   border-color: rgba(251, 191, 36, 0.28);
   color: #fbbf24;
 }
+body.light-theme .project-meta .repo-stars {
+  color: #b45309;
+}
 
 .project:has(.purple-icon) .project-meta span:not(.repo-stars) {
   background: rgba(244, 114, 182, 0.12);
@@ -755,6 +765,14 @@ body.light-theme .github-badge { background: rgba(24, 23, 23, 0.1); color: #1817
   border: 1px solid var(--border);
   background: rgba(255, 255, 255, 0.03);
   transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
 }
 
 body.light-theme .contact-card,
@@ -871,7 +889,11 @@ body.light-theme .x-icon { background: rgba(24, 23, 23, 0.1); color: #181717; }
   .device-info {
     opacity: 1;
     transform: none;
-    max-width: 68%;
+    max-width: 62%;
+  }
+  .device-mockup {
+    left: 82%;
+    transform: translate(-50%, -50%) scale(0.92);
   }
 }
 

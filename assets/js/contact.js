@@ -9,16 +9,21 @@ export function initContactCopy() {
     btn.textContent = "Copy";
     btn.setAttribute("aria-label", "Copy " + handle);
     btn.setAttribute("aria-live", "polite");
-    btn.addEventListener("click", async e => {
-      e.preventDefault();
-      e.stopPropagation();
+    let resetTimer;
+    btn.addEventListener("click", async () => {
+      clearTimeout(resetTimer);
       try {
         await navigator.clipboard.writeText(handle);
         btn.textContent = "Copied!";
         btn.classList.add("copied");
       } catch {
         btn.textContent = "Copy unavailable";
+        btn.classList.remove("copied");
       }
+      resetTimer = setTimeout(() => {
+        btn.textContent = "Copy";
+        btn.classList.remove("copied");
+      }, 2000);
     });
     card.appendChild(btn);
   });

@@ -1,19 +1,24 @@
 const BRAND_ICONS = new Set(["github", "x", "instagram", "telegram"]);
 
 export async function hydrateIcons(scope = document) {
-  const brandNodes = [];
+  const localNodes = [];
+  const lucideNodes = [];
   scope.querySelectorAll("[data-icon]").forEach(node => {
     const raw = node.getAttribute("data-icon");
     if (!raw) return;
-    if (BRAND_ICONS.has(raw)) brandNodes.push({ node, name: raw });
+    if (BRAND_ICONS.has(raw)) localNodes.push({ node, name: raw });
     else {
       node.setAttribute("data-lucide", raw);
       node.classList.add("local-icon");
+      lucideNodes.push({ node, name: raw });
     }
   });
 
   window.lucide?.createIcons({ attrs: { class: "local-icon" } });
-  await Promise.all(brandNodes.map(async ({ node, name }) => {
+  lucideNodes.forEach(item => {
+    if (item.node.isConnected) localNodes.push(item);
+  });
+  await Promise.all(localNodes.map(async ({ node, name }) => {
     try {
       const res = await fetch("assets/icons/" + encodeURIComponent(name) + ".svg", { cache: "force-cache" });
       if (!res.ok || !node.isConnected) return;

@@ -1,5 +1,6 @@
 import { escapeHtml } from "./utils.js";
 import { getProjects } from "./projects.js";
+import { getDevices } from "./devices.js";
 
 export function initTerminal() {
   const form = document.querySelector("#terminal-form");
@@ -21,7 +22,10 @@ export function initTerminal() {
     whoami: () => ["Sipun Ku Mahanta (Darkstar085) — Android / AOSP & Linux dev"],
     neofetch: () => ["OS: Linux | Focus: Android / AOSP", "Workflow: Git · Gerrit · CI", "Tools: Kotlin · Python · Bash"],
     skills: () => ["Kotlin, Java, C/C++, Python, Bash, Git, Gerrit, GitHub Actions"],
-    devices: () => ["Current: Samsung Galaxy S23 Ultra (dm3q)", "Previous: Redmi Note 5 Pro (whyred), OnePlus Nord (avicii), Redmi 3S (land)"],
+    devices: () => {
+      const list = getDevices();
+      return list.length ? list.map(d => d.status + ": " + d.name + " (" + d.codename + ")") : ["No devices loaded yet."];
+    },
     projects: () => {
       const list = getProjects();
       return list.length ? list.slice(0, 6).map(p => p.name + " (" + (p.language || "Repo") + ") ★" + (p.stargazers_count || 0)) : ["No projects loaded yet."];
@@ -34,7 +38,9 @@ export function initTerminal() {
   };
   const cmdNames = [...Object.keys(commands), "goto", "open", "clear"];
 
-  body.addEventListener("click", () => input.focus());
+  body.addEventListener("click", () => {
+    if (!window.getSelection()?.toString()) input.focus();
+  });
   input.addEventListener("keydown", e => {
     if (e.key === "Tab") {
       e.preventDefault();

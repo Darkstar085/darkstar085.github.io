@@ -12,7 +12,7 @@ export function initPalette() {
     { label: "Go to Projects", hint: "#projects", run: () => document.querySelector("#projects")?.scrollIntoView({ behavior: "smooth" }) },
     { label: "Go to Contact", hint: "#contact", run: () => document.querySelector("#contact")?.scrollIntoView({ behavior: "smooth" }) },
     { label: "Toggle Dark / Light Theme", hint: "Theme", run: () => document.querySelector("#theme-toggle")?.click() },
-    { label: "Open GitHub Profile", hint: "External", run: () => window.open("https://github.com/Darkstar085", "_blank", "noopener") }
+    { label: "Open GitHub Profile", hint: "External", run: () => window.open("https://github.com/Darkstar085", "_blank", "noopener,noreferrer") }
   ];
 
   let filtered = actions;
@@ -59,7 +59,9 @@ export function initPalette() {
       e.preventDefault();
       activeIndex = (activeIndex + (e.key === "ArrowDown" ? 1 : -1) + filtered.length) % filtered.length;
       list.querySelectorAll(".palette-item").forEach((item, i) => {
-        item.setAttribute("aria-selected", String(i === activeIndex));
+        const selected = i === activeIndex;
+        item.setAttribute("aria-selected", String(selected));
+        if (selected) item.scrollIntoView({ block: "nearest" });
       });
       input.setAttribute("aria-activedescendant", "palette-option-" + activeIndex);
     } else if (e.key === "Enter") {

@@ -1,11 +1,14 @@
+import { hydrateIcons } from "./utils.js";
+
 export function initNav() {
   const glow = document.querySelector(".cursor-glow");
   window.addEventListener("pointermove", e => {
-    if (glow) {
+    if (glow && e.pointerType !== "touch") {
+      glow.style.opacity = "1";
       glow.style.left = e.clientX + "px";
       glow.style.top = e.clientY + "px";
     }
-  });
+  }, { passive: true });
 
   const observer = new IntersectionObserver(entries => {
     entries.forEach(e => {
@@ -66,18 +69,28 @@ export function initNav() {
 export function initTheme() {
   const button = document.querySelector("#theme-toggle");
   if (!button) return;
-  const saved = localStorage.getItem("darkstar-theme");
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  let saved = null;
+  try {
+    saved = localStorage.getItem("darkstar-theme");
+  } catch {}
   const preferredLight = window.matchMedia?.("(prefers-color-scheme: light)").matches;
-  const initial = saved || (preferredLight ? "light" : "dark");
+  const initial = saved === "light" || saved === "dark" ? saved : (preferredLight ? "light" : "dark");
 
   function applyTheme(theme) {
     const light = theme === "light";
     document.body.classList.toggle("light-theme", light);
     button.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
     button.setAttribute("title", light ? "Switch to dark theme" : "Switch to light theme");
-    const icon = button.querySelector(".local-icon, [data-icon]");
-    if (icon) icon.setAttribute("data-icon", light ? "moon" : "sun");
-    localStorage.setItem("darkstar-theme", theme);
+    themeMeta?.setAttribute("content", light ? "#f3f5fb" : "#05080f");
+    const iconWrap = button.querySelector(".theme-icon");
+    if (iconWrap) {
+      iconWrap.innerHTML = '<i data-icon="' + (light ? "moon" : "sun") + '" aria-hidden="true"></i>';
+      hydrateIcons(iconWrap);
+    }
+    try {
+      localStorage.setItem("darkstar-theme", theme);
+    } catch {}
   }
 
   applyTheme(initial);

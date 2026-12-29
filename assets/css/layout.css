@@ -258,7 +258,8 @@ body.light-theme .brand-logo {
   text-align: left;
 }
 
-.palette-item:hover {
+.palette-item:hover,
+.palette-item[aria-selected="true"] {
   background: rgba(0, 229, 255, 0.12);
 }
 
