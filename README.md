@@ -1,82 +1,17 @@
-# Darkstar085 - Developer Portfolio
+# Darkstar085
 
-Welcome! 👋
+Source code for my developer portfolio at [darkstar085.github.io](https://darkstar085.github.io/), built with plain HTML, CSS, and JavaScript. No framework or build step.
 
-This repository contains the source code for my personal developer portfolio website.
+## Features
 
-The website is built with **HTML, CSS, and JavaScript**, so it is simple, lightweight, and does not need a complicated build process.
+- Responsive bento layout with dark and light themes
+- Interactive Linux-style terminal (`neofetch`, `projects`, `devices`, `goto`, `open`, `clear`)
+- Command palette (`Ctrl+K` / `Cmd+K`)
+- Language filter pills for synced GitHub projects
+- Local SVG icon fallback if Lucide CDN is unavailable
+- Weekly GitHub Actions sync for featured repositories
 
-## 🌐 What is this?
-
-This is my personal portfolio where you can:
-
-- Learn more about me and my work
-- Explore my projects and devices
-- See my interests in Android, AOSP, Linux, open source, automation, and web development
-- Find links to my GitHub and other profiles
-- Switch between light and dark mode
-- View the site comfortably on desktop or mobile
-
-## ✨ Main features
-
-- 📱 Responsive layout for phones, tablets, and desktops
-- 🌙 Light and dark mode
-- 🎨 Smooth animations and visual effects
-- ⌨️ Interactive terminal and keyboard command palette
-- 🐙 Automatically keeps the six featured projects updated from GitHub
-
-## 🔄 Project and deployment maintenance
-
-Both GitHub Actions workflows support scheduled and manual runs.
-
-| Workflow | Schedule (UTC) | Manual options |
-|---|---|---|
-| Sync featured projects | Every Wednesday, 05:30 UTC (11:00 AM IST) | Run sync immediately |
-| Cleanup deployments and Actions runs | Every Sunday, 03:43 UTC | Retention days and dry-run preview |
-
-The cleanup workflow removes deployments whose latest status is `inactive` and completed Actions runs older than the retention period. Deleting an Actions run also removes its logs and associated artifacts. Active or queued runs are kept. Scheduled runs perform cleanup; manual runs default to a dry-run preview. Turn off **dry_run** when manually running the workflow to delete matching deployments and runs.
-
-The project sync keeps the six most recently updated, non-fork, non-archived repositories. It validates the GitHub response and writes the JSON file atomically so a failed or empty response cannot erase the current list.
-
-### Run the project sync locally
-
-```bash
-python tools/sync_projects.py
-```
-
-Set `GITHUB_TOKEN` if you need authenticated API access or higher rate limits.
-
-### Run the sync tests
-
-```bash
-python -m unittest discover -s tests -v
-```
-
-## 📁 Project structure
-
-```text
-darkstar085.github.io/
-├── index.html
-├── assets/
-│   ├── css/                 # Stylesheets
-│   ├── icons/               # Local SVG icons
-│   └── js/                  # Navigation, terminal, projects and UI modules
-├── data/
-│   ├── devices.json
-│   └── featured-projects.json
-├── tools/
-│   └── sync_projects.py
-├── tests/
-│   └── test_sync_projects.py
-└── .github/
-    └── workflows/
-        ├── cleanup-deployments.yml
-        └── sync-projects.yml
-```
-
-## 💻 Running the website locally
-
-No framework or build step is required.
+## Run locally
 
 ```bash
 git clone https://github.com/Darkstar085/darkstar085.github.io.git
@@ -84,23 +19,49 @@ cd darkstar085.github.io
 python -m http.server 5500
 ```
 
-Open `http://127.0.0.1:5500/` in your browser.
+Open `http://127.0.0.1:5500/` in a browser.
 
-## 🚀 Publishing
+## Maintenance workflows
 
-The static website can be hosted directly with GitHub Pages or another static hosting service.
+Both workflows under `.github/workflows/` run on a schedule and support manual `workflow_dispatch` runs.
 
-## 🛠️ Technologies
+| Workflow | Schedule (UTC) | Manual options |
+| --- | --- | --- |
+| Sync featured projects | Every Wednesday, 05:30 UTC (11:00 AM IST) | Run sync immediately |
+| Cleanup deployments and Actions runs | Every Sunday, 03:43 UTC | `older_than_days` and `dry_run` |
 
-- HTML, CSS and JavaScript
-- Python
-- GitHub Actions and GitHub API
-- GitHub Pages
+- Project sync fetches the six most recently updated, non-fork, non-archived repositories, validates the response, and writes `data/featured-projects.json` atomically so a failed or empty response leaves the current file intact.
+- Cleanup removes deployments whose latest status is `inactive` and completed Actions runs older than the retention period (along with their logs and artifacts). Active and queued runs stay untouched. Scheduled runs delete matching items; manual runs default to `dry_run: true`.
 
-## 📄 License
+Run the sync script locally:
 
-This project is released under the **MIT License**. See [`LICENSE`](LICENSE).
+```bash
+python tools/sync_projects.py
+```
 
----
+Set `GITHUB_TOKEN` if you need authenticated requests or higher API rate limits.
 
-Made with ❤️ by **Darkstar085**
+## Project structure
+
+```text
+darkstar085.github.io/
+├── index.html
+├── assets/
+│   ├── logo.png
+│   ├── css/                 # Stylesheets
+│   ├── icons/               # Local SVG icons
+│   └── js/                  # Navigation, terminal, projects, and UI modules
+├── data/
+│   ├── devices.json
+│   └── featured-projects.json
+├── tools/
+│   └── sync_projects.py
+└── .github/
+    └── workflows/
+        ├── cleanup-deployments.yml
+        └── sync-projects.yml
+```
+
+## License
+
+MIT. See [`LICENSE`](LICENSE).
