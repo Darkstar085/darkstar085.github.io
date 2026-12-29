@@ -1,15 +1,6 @@
 import { hydrateIcons } from "./utils.js";
 
 export function initNav() {
-  const glow = document.querySelector(".cursor-glow");
-  window.addEventListener("pointermove", e => {
-    if (glow && e.pointerType !== "touch") {
-      glow.style.opacity = "1";
-      glow.style.left = e.clientX + "px";
-      glow.style.top = e.clientY + "px";
-    }
-  }, { passive: true });
-
   const observer = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (e.isIntersecting) e.target.classList.add("visible");
@@ -77,7 +68,7 @@ export function initTheme() {
   const preferredLight = window.matchMedia?.("(prefers-color-scheme: light)").matches;
   const initial = saved === "light" || saved === "dark" ? saved : (preferredLight ? "light" : "dark");
 
-  function applyTheme(theme) {
+  function applyTheme(theme, animateIcon = false) {
     const light = theme === "light";
     document.body.classList.toggle("light-theme", light);
     button.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
@@ -85,8 +76,15 @@ export function initTheme() {
     themeMeta?.setAttribute("content", light ? "#f3f5fb" : "#05080f");
     const iconWrap = button.querySelector(".theme-icon");
     if (iconWrap) {
-      iconWrap.innerHTML = '<i data-icon="' + (light ? "moon" : "sun") + '" aria-hidden="true"></i>';
-      hydrateIcons(iconWrap);
+      const swap = () => {
+        iconWrap.innerHTML = '<i data-icon="' + (light ? "moon" : "sun") + '" aria-hidden="true"></i>';
+        hydrateIcons(iconWrap);
+        iconWrap.classList.remove("swapping");
+      };
+      if (animateIcon) {
+        iconWrap.classList.add("swapping");
+        setTimeout(swap, 120);
+      } else swap();
     }
     try {
       localStorage.setItem("darkstar-theme", theme);
@@ -94,7 +92,22 @@ export function initTheme() {
   }
 
   applyTheme(initial);
-  button.addEventListener("click", () => {
-    applyTheme(document.body.classList.contains("light-theme") ? "dark" : "light");
+  button.addEventListener("click", e => {
+    const next = document.body.classList.contains("light-theme") ? "dark" : "light";
+    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || reduced) {
+      applyTheme(next, !reduced);
+      return;
+    }
+    const x = e.clientX || window.innerWidth / 2;
+    const y = e.clientY || 32;
+    const r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+    const vt = document.startViewTransition(() => applyTheme(next, true));
+    vt.ready.then(() => {
+      document.documentElement.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+        { duration: 420, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" }
+      );
+    }).catch(() => {});
   });
 }

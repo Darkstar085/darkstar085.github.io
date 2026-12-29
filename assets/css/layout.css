@@ -7,46 +7,43 @@
 }
 
 .nav {
-  max-width: 1160px;
+  max-width: 1120px;
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 10px 14px 10px 20px;
+  padding: 6px 8px 6px 14px;
   border-radius: var(--radius-pill);
   background: var(--bg-elevated);
   border: 1px solid var(--border);
-  backdrop-filter: blur(26px) saturate(160%);
-  -webkit-backdrop-filter: blur(26px) saturate(160%);
-  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  box-shadow: var(--shadow), inset 0 1px 0 rgb(255 255 255 / 0.08);
+}
+
+body.light-theme .nav {
+  box-shadow: var(--shadow), inset 0 1px 0 rgb(255 255 255 / 0.7);
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
+  font-weight: 600;
   font-size: 0.95rem;
 }
 
 .brand-logo {
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   object-fit: contain;
   border-radius: 50%;
-  filter: drop-shadow(0 0 10px var(--accent-glow));
 }
 
 body.light-theme .brand-logo {
-  background: #0a101c;
+  background: oklch(0.16 0.015 250);
   padding: 4px;
-}
-
-.brand em {
-  font-style: normal;
-  color: var(--accent);
 }
 
 .nav-links {
@@ -61,28 +58,28 @@ body.light-theme .brand-logo {
   gap: 7px;
   padding: 8px 14px;
   border-radius: var(--radius-pill);
-  font-size: 0.88rem;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--text-muted);
-  transition: background-color 0.2s ease, color 0.2s ease;
+  border: 1px solid transparent;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
 }
 
 .nav-links a:hover {
   color: var(--text);
-  background: rgba(0, 229, 255, 0.12);
+  background: color-mix(in oklch, var(--text) 6%, transparent);
 }
 
 .nav-links a.active {
-  color: #041019;
-  font-weight: 600;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
-  box-shadow: 0 6px 20px var(--accent-glow);
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: color-mix(in oklch, var(--accent) 26%, transparent);
 }
 
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .theme-toggle,
@@ -93,22 +90,34 @@ body.light-theme .brand-logo {
   padding: 8px 14px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border);
-  background: var(--bg-card);
+  background: var(--surface-2);
   color: var(--text);
   font-size: 0.85rem;
   font-weight: 500;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease), transform 0.16s var(--ease);
 }
 
 .theme-toggle:hover,
 .menu:hover {
   border-color: var(--border-strong);
-  transform: translateY(-1px);
+  background: var(--surface-3);
+}
+
+.theme-toggle:active,
+.menu:active {
+  transform: scale(0.97);
 }
 
 .theme-icon {
   display: inline-flex;
   align-items: center;
+  transition: filter 0.18s var(--ease), opacity 0.18s var(--ease), transform 0.18s var(--ease);
+}
+
+.theme-icon.swapping {
+  filter: blur(4px);
+  opacity: 0;
+  transform: scale(0.8);
 }
 
 .menu {
@@ -117,12 +126,12 @@ body.light-theme .brand-logo {
 }
 
 .page-shell {
-  max-width: 1160px;
+  max-width: 1120px;
   margin: 0 auto;
   padding: 28px 20px 64px;
   display: flex;
   flex-direction: column;
-  gap: 72px;
+  gap: 64px;
 }
 
 .section {
@@ -133,28 +142,32 @@ body.light-theme .brand-logo {
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
-  backdrop-filter: blur(26px) saturate(160%);
-  -webkit-backdrop-filter: blur(26px) saturate(160%);
-  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  box-shadow: var(--shadow), inset 0 1px 0 rgb(255 255 255 / 0.07);
+  transition: transform 0.22s var(--ease), border-color 0.22s var(--ease), background-color 0.22s var(--ease);
+}
+
+body.light-theme .bento-card {
+  box-shadow: var(--shadow), inset 0 1px 0 rgb(255 255 255 / 0.72);
 }
 
 .eyebrow {
   margin: 0 0 10px;
-  font-size: 0.76rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
   color: var(--accent-2);
 }
 
 .section-head {
-  margin-bottom: 26px;
+  margin-bottom: 24px;
 }
 
 .section-head h2 {
   margin: 0;
-  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-size: clamp(1.9rem, 3.8vw, 2.6rem);
   line-height: 1.12;
   letter-spacing: -0.03em;
 }
@@ -167,11 +180,11 @@ body.light-theme .brand-logo {
   margin: 12px 0 0;
   max-width: 60ch;
   color: var(--text-muted);
-  font-size: 0.98rem;
+  font-size: 0.96rem;
 }
 
 .site-footer {
-  max-width: 1160px;
+  max-width: 1120px;
   margin: 0 auto;
   padding: 24px 20px 40px;
   display: flex;
@@ -192,11 +205,10 @@ body.light-theme .brand-logo {
   position: fixed;
   top: 0;
   left: 0;
-  height: 3px;
+  height: 2px;
   width: 0%;
   z-index: 100;
-  background: linear-gradient(90deg, var(--accent), var(--accent-2));
-  box-shadow: 0 0 12px var(--accent-glow);
+  background: linear-gradient(90deg in oklch, var(--accent), var(--accent-2));
   pointer-events: none;
 }
 
@@ -204,7 +216,7 @@ body.light-theme .brand-logo {
   position: fixed;
   inset: 0;
   z-index: 120;
-  background: rgba(5, 8, 15, 0.65);
+  background: rgb(5 8 15 / 0.56);
   backdrop-filter: blur(8px);
   display: flex;
   align-items: flex-start;
@@ -221,7 +233,7 @@ body.light-theme .brand-logo {
   border-radius: var(--radius-lg);
   background: var(--bg-elevated);
   border: 1px solid var(--border-strong);
-  backdrop-filter: blur(26px);
+  backdrop-filter: blur(24px);
   box-shadow: var(--shadow);
   overflow: hidden;
 }
@@ -233,7 +245,7 @@ body.light-theme .brand-logo {
   border-bottom: 1px solid var(--border);
   background: transparent;
   color: var(--text);
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   outline: none;
 }
 
@@ -251,22 +263,24 @@ body.light-theme .brand-logo {
   align-items: center;
   justify-content: space-between;
   padding: 10px 12px;
-  border-radius: 12px;
-  border: none;
+  border-radius: max(9px, calc(var(--radius-lg) - 8px - 1px));
+  border: 1px solid transparent;
   background: transparent;
   color: var(--text);
   text-align: left;
+  transition: background-color 0.16s var(--ease), border-color 0.16s var(--ease);
 }
 
 .palette-item:hover,
 .palette-item[aria-selected="true"] {
-  background: rgba(0, 229, 255, 0.12);
+  background: var(--accent-soft);
+  border-color: color-mix(in oklch, var(--accent) 26%, transparent);
 }
 
 .palette-item kbd {
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  color: var(--accent);
+  color: var(--text-soft);
 }
 
 .palette-empty {
