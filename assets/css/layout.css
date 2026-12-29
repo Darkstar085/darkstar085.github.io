@@ -201,17 +201,6 @@ body.light-theme .bento-card {
   color: var(--text);
 }
 
-.scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 2px;
-  width: 0%;
-  z-index: 100;
-  background: linear-gradient(90deg in oklch, var(--accent), var(--accent-2));
-  pointer-events: none;
-}
-
 .palette-backdrop {
   position: fixed;
   inset: 0;

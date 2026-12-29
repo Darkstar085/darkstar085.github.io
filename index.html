@@ -22,7 +22,6 @@
 <script type="module" src="assets/js/main.js"></script>
 </head>
 <body>
-<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 <div class="bg-mesh" aria-hidden="true"></div>
 
 <header class="nav-wrap">
@@ -49,7 +48,6 @@
   <section class="hero section">
     <div class="hero-bento">
       <div class="bento-card hero-copy reveal">
-        <div class="availability"><i></i> Available for open-source collaboration</div>
         <p class="eyebrow">Android · AOSP · Linux · Automation</p>
         <h1>Build.<br><span>Break.</span><br>Rebuild.</h1>
         <p class="hero-text">I'm <strong>Sipun Ku Mahanta</strong>, known as <strong>Darkstar085</strong>. I build and maintain Android custom ROMs, device trees, Linux tooling and automation that make development faster and cleaner.</p>
@@ -62,9 +60,25 @@
       <div class="bento-card hero-visual reveal">
         <div class="terminal-card">
           <div class="terminal-top">
-            <div class="traffic"><i></i><i></i><i></i></div>
-            <span>darkstar@dev:~</span>
-            <b aria-hidden="true">●</b>
+            <span class="terminal-title">
+              <svg class="terminal-glyph" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 5l3.5 3L3 11"/>
+                <path d="M8.5 11H13"/>
+              </svg>
+              <span>darkstar@dev:~</span>
+              <span class="terminal-shell-tag">bash</span>
+            </span>
+            <div class="terminal-win-controls" aria-hidden="true">
+              <span class="win-btn">
+                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><path d="M2.5 6.5h7"/></svg>
+              </span>
+              <span class="win-btn">
+                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"><rect x="2.5" y="2.5" width="7" height="7" rx="1.2"/></svg>
+              </span>
+              <span class="win-btn win-close">
+                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><path d="M3 3l6 6M9 3l-6 6"/></svg>
+              </span>
+            </div>
           </div>
           <div class="terminal-body" id="terminal-body">
             <p class="zork-prompt">┌─[<span class="cyan-txt">darkstar</span>][<span class="emerald-txt">dev</span>][<span class="amber-txt">±</span>][<span class="cyan-txt">main ✓</span>][~]</p>

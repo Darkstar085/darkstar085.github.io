@@ -134,3 +134,78 @@ body.light-theme .bg-mesh {
   animation: none;
   mix-blend-mode: normal;
 }
+
+@media (hover: hover) {
+  .bento-card,
+  .project[data-repo],
+  .contact-card {
+    position: relative;
+  }
+
+  .bento-card::before,
+  .project[data-repo]::before,
+  .contact-card::before,
+  .bento-card::after,
+  .project[data-repo]::after,
+  .contact-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.22s var(--ease);
+  }
+
+  .bento-card::before,
+  .project[data-repo]::before,
+  .contact-card::before {
+    background: radial-gradient(240px circle at var(--cx, 50%) var(--cy, 50%), color-mix(in oklch, var(--accent) 11%, transparent), transparent 72%);
+  }
+
+  .bento-card::after,
+  .project[data-repo]::after,
+  .contact-card::after {
+    padding: 1px;
+    background: radial-gradient(200px circle at var(--cx, 50%) var(--cy, 50%), color-mix(in oklch, var(--accent) 62%, transparent), transparent 70%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+
+  .bento-card:hover::before,
+  .project[data-repo]:hover::before,
+  .contact-card:hover::before,
+  .bento-card:hover::after,
+  .project[data-repo]:hover::after,
+  .contact-card:hover::after {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 3l14 7.2-6.1 1.9L9.8 18 4 3z' fill='%230c121b' stroke='%234de1f0' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, auto;
+  }
+
+  a,
+  button,
+  [role="option"] {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 3l14 7.2-6.1 1.9L9.8 18 4 3z' fill='%234de1f0' stroke='%230c121b' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, pointer;
+  }
+
+  body.light-theme {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 3l14 7.2-6.1 1.9L9.8 18 4 3z' fill='%23ffffff' stroke='%230e7490' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, auto;
+  }
+
+  body.light-theme a,
+  body.light-theme button,
+  body.light-theme [role="option"] {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 3l14 7.2-6.1 1.9L9.8 18 4 3z' fill='%230e7490' stroke='%23ffffff' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E") 4 3, pointer;
+  }
+
+  input,
+  textarea {
+    cursor: text;
+  }
+}

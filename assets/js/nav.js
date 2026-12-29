@@ -1,6 +1,17 @@
 import { hydrateIcons } from "./utils.js";
 
 export function initNav() {
+  if (window.matchMedia?.("(hover: hover)").matches && !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+    document.addEventListener("pointermove", e => {
+      if (e.pointerType === "touch") return;
+      const card = e.target.closest(".bento-card, .project[data-repo], .contact-card");
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--cx", (e.clientX - r.left) + "px");
+      card.style.setProperty("--cy", (e.clientY - r.top) + "px");
+    }, { passive: true });
+  }
+
   const observer = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (e.isIntersecting) e.target.classList.add("visible");
@@ -29,11 +40,8 @@ export function initNav() {
   }, { rootMargin: "-25% 0px -60% 0px", threshold: [0, 0.15, 0.35, 0.6] });
   sectionTargets.forEach(s => spy.observe(s));
 
-  const progress = document.querySelector("#scroll-progress");
   window.addEventListener("scroll", () => {
     const doc = document.documentElement;
-    const max = doc.scrollHeight - window.innerHeight;
-    if (progress && max > 0) progress.style.width = Math.min(100, (window.scrollY / max) * 100) + "%";
     if (window.scrollY < 120) setActive("home");
     else if (window.innerHeight + window.scrollY >= doc.scrollHeight - 24) setActive("contact");
   }, { passive: true });
